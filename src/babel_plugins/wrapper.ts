@@ -11,7 +11,7 @@ export default function ({types: t}) {
                     proOrSSR: boolean
                 }
             }) {
-                const filenames = filename.split(pagesPath);
+                const filenames = filename.replace(/\\/g, "/").split(pagesPath.replace(/\\/g, "/"));
                 //if filename starts with pagesPath then split returns empty string at index 0
                 if (!filenames[0]) {
                     path.replaceWith(t.callExpression(
